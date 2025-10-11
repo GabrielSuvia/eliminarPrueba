@@ -1,0 +1,154 @@
+<!--
+Copyright (C) 2018 Freetech Solutions
+
+This file is part of OMniLeads
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Lesser General Public License version 3, as published by
+the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+-->
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'ominicontacto/CSS/ext/jquery.dataTables.min.css' %}">
+<link rel="stylesheet" href="{% static 'supervision_app/CSS/supervision.css' %}">
+{% endblock %}
+
+{% block head_js %}
+<script type="text/javascript" src="{% static 'ominicontacto/JS/ext/jquery.dataTables.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/utiles.js' %}"></script>
+<script type="text/javascript" src="{% static 'JS/ext/reconnecting-websocket-iife.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'supervision_app/JS/supervision.js' %}"></script>
+{% include 'config.html' %}
+<script type="text/javascript" src="{% static 'ominicontacto/JS/config.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/csrf.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/ext/jssip.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/ext/state-machine-min.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/agente/phoneJsFSM.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/agente/phoneJsSip.js' %}"></script>
+
+
+<script type="text/javascript" src="{% static 'supervision_app/JS/phoneJsView.js' %}"></script>
+<script type="text/javascript" src="{% static 'supervision_app/JS/phoneJsController.js' %}"></script>
+<script type="text/javascript" src="{% static 'supervision_app/JS/supervision_agentes.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<h1>{% trans 'Agentes' %}</h1>
+
+<!-- Contenido oculto necesario para el PhoneJS -->
+<input type="hidden" value="{{ user.get_supervisor_profile.id }}" id="supervisor_id" />
+<input type="hidden" value="{{ sip_usuario }}" id="sipExt" />
+<input type="hidden" value="{{ sip_password }}" id="sipSec" />
+
+<audio id="remoteAudio" autoplay="autoplay"></audio>
+<audio id="localAudio" muted="muted"></audio>
+<audio id="RingIn">
+    <source id="fuenteIn" src="{% static "ominicontacto/ring/Kuma.ogg" %}" type="audio/mpeg">
+</audio>
+<audio id="RingOut">
+    <source id="fuenteOut" src="{% static "ominicontacto/ring/tonoallamar.ogg" %}" type="audio/mpeg">
+</audio>
+<audio id="RingBusy">
+    <source id="fuentebOut" src="{% static "ominicontacto/ring/busy.ogg" %}" type="audio/mpeg">
+</audio>
+<!-- FIN Contenido oculto necesario para el PhoneJS -->
+
+<div class="container py-3">
+    <div class="row" id="timebar">
+        <div class="col col-xs-4 col-md-4 col-lg-4">
+            <div id="CallStatus"></div>
+            <div id="SipStatus"></div>
+        </div>
+        <div class="col col-xs-3 col-md-3 col-lg-3 filter_group">
+            <div class="col-md-5"><label>{% trans 'Filtrar grupo' %}</label></div>
+            <div class="col-md-7"><select class="form-control" id="filter_group">
+                    <option value="" selected="selected" label="------------"></option>
+                    {%for nombre_grupo in grupo%}
+
+                    <option value="{{nombre_grupo}}">{{nombre_grupo}}</option>
+                    {% endfor %}
+                </select></div>
+        </div>
+        <a style="display: None;" id="send_group" class="btn btn-success" role="button" href="#" data-toggle="modal" data-target="#modalSendChat" data-recipient-id="" data-recipient-type="group">
+          <span class="fas fa-paper-plane" aria-hidden="true" title="{% trans 'Enviar mensaje a los agentes del Grupo seleccionado' %}"></span>
+        </a>
+        <div class="col col-xs-3 col-md-3 col-lg-3 filter_group">
+            <div class="col-md-5"><label>{% trans 'Filtrar Campaña' %}</label></div>
+            <div class="col-md-7"><select class="form-control" id="filter_campana">
+                    <option value="" selected="selected" label="------------"></option>
+                    {%for campana in campanas%}
+                    <option value="{{campana}}">{{campana}}</option>
+                    {% endfor %}
+                </select></div>
+        </div>
+        <a style="display: None;" id="send_campana" class="btn btn-success" role="button" href="#" data-toggle="modal" data-target="#modalSendChat" data-recipient-id="" data-recipient-type="campaign">
+          <span class="fas fa-paper-plane" aria-hidden="true" title="{% trans 'Enviar mensaje a los agentes de la Campaña seleccionada' %}"></span>
+        </a>
+        <div class="col col-xs-2 col-md-2 col-lg-2">
+            <button class="btn btn-danger" id="endCall" type="button" placeholder='finalizar'>
+                {% trans "Finalizar" %}
+            </button>
+        </div>
+    </div>
+</div>
+
+<table id="tableAgentes" class="table" title="{% trans 'Para el ordenamiento por varias columnas mentenga presionada la tecla Shift y haga clic en el encabezado de la columna que desea ordenar.'%}">
+    <thead>
+        <tr>
+            <th>{% trans 'Nombre' %}</th>
+            <th type="hidden"></th>
+            <th type="hidden"></th>
+            <th>{% trans 'Campaña' %}</th>
+            <th>{% trans 'Contacto' %}</th>
+            <th>{% trans 'Status' %}</th>
+            <th>{% trans 'Tiempo' %}</th>
+            <th>{% trans 'Acciones' %}</th>
+        </tr>
+    </thead>
+</table>
+<div class="modal fade" id="modalSendChat" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">{% trans 'New message' %}</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <!-- {% csrf_token %} -->
+            <div class="form-group">
+              <label for="recipient-name" class="col-form-label">{% trans 'Recipient' %}</label>
+              <input readonly type="text" class="form-control" name="recipient-id">
+            </div>
+            <div class="form-group">
+                <label for="recipient-type" class="col-form-label">{% trans 'Type' %}</label>
+                <input readonly type="text" class="form-control" name="recipient-type">
+              </div>
+            <div class="form-group">
+              <label for="message-text" class="col-form-label">{% trans 'Message' %}</label>
+              <textarea class="form-control" name="message-text"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{% trans 'Close'%}</button>
+          <button type="button" class="btn btn-primary" >{% trans 'Send message' %}</button>
+        </div>
+      </div>
+    </div>
+</div>
+{% endblock content %}

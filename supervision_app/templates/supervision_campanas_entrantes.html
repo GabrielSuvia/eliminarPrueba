@@ -1,0 +1,65 @@
+<!--
+Copyright (C) 2018 Freetech Solutions
+
+This file is part of OMniLeads
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Lesser General Public License version 3, as published by
+the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with this program.  If not, see http://www.gnu.org/licenses/.
+
+-->
+{% extends "base.html" %} {% load static %} {% load i18n %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'ominicontacto/CSS/ext/jquery.dataTables.min.css' %}"> {% endblock %} {% block head_js %}
+
+<script type="text/javascript" src="{% static 'JS/ext/reconnecting-websocket-iife.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'supervision_app/JS/campanas_entrantes.js' %}"></script>
+<script type="text/javascript" src="{% static 'ominicontacto/JS/ext/jquery.dataTables.min.js' %}"></script>
+{% include 'config.html' %}
+<script type="text/javascript" src="{% static 'ominicontacto/JS/config.js' %}"></script>
+{% endblock %} {% block content %}
+
+<h1>{% trans 'Campañas Entrantes' %}</h1>
+<div>
+    <input id="supervisor_id" type="hidden" value="{{supervisor_id}}">
+    <input id="campanas_list" type="hidden" value="{{campanas}}">
+    <input id="campanas_list_id" type="hidden" value="{{campanas_ids}}">
+
+    <table class="table" id="tableEntrantes">
+        <thead>
+            <tr class="row-entrante">
+                <th></th>
+                <th class="col-entrante" colspan="4">{% trans 'Agentes' %}</th>
+                <th class="col-entrante" colspan="4">{% trans 'Llamadas' %}</th>
+                <th class="col-entrante" colspan="2">{% trans 'T. promedio' %}</th>
+                <th></th>
+                <th></th>
+                <th></th>
+            </tr>
+            <tr>
+                <th>{% trans 'Nombre' %}</th>
+                <th class="left-entrante">{% trans 'Online' %}</th>
+                <th>{% trans 'En llamada' %}</th>
+                <th class="right-entrante">{% trans 'En pausa' %}</th>
+                <th>{% trans 'En ready' %}</th>
+                <th class="left-entrante">{% trans 'En espera' %}</th>
+                <th>{% trans 'Atendidas' %}</th>
+                <th>{% trans 'Abandonadas' %}</th>
+                <th class="right-entrante">{% trans 'Expiradas' %}</th>
+                <th class="left-entrante">{% trans 'Abandono' %}</th>
+                <th class="right-entrante">{% trans 'Espera' %}</th>
+                <th>{% trans '% Abandono' %}</th>
+                <th>{% trans 'Gestiones' %}</th>
+                <th>{% trans '% Objetivo' %}</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+{% endblock content %}

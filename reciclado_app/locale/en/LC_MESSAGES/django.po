@@ -1,0 +1,125 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-25 12:39-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: reciclado_app/apps.py:35
+msgid "Reciclado de campañas Dialer"
+msgstr "Dialer Campaings recycling"
+
+#: reciclado_app/apps.py:37
+msgid "Reciclado de campañas Preview"
+msgstr "Preview Campaings recycling"
+
+#: reciclado_app/forms.py:32
+msgid "Retomar contactación"
+msgstr "Restart contact"
+
+#: reciclado_app/resultado_contactacion.py:51
+msgid "No Contesta"
+msgstr "No answer"
+
+#: reciclado_app/resultado_contactacion.py:52
+msgid "Cancelado"
+msgstr "Canceled"
+
+#: reciclado_app/resultado_contactacion.py:53
+msgid "Ocupado"
+msgstr "Busy"
+
+#: reciclado_app/resultado_contactacion.py:54
+msgid "Canal no disponible"
+msgstr "Channel no available"
+
+#: reciclado_app/resultado_contactacion.py:55
+msgid "Otro"
+msgstr "Other"
+
+#: reciclado_app/resultado_contactacion.py:56
+msgid "Falla"
+msgstr "Fails"
+
+#: reciclado_app/resultado_contactacion.py:57
+msgid "Contestador"
+msgstr "Answering machine detected"
+
+#: reciclado_app/resultado_contactacion.py:58
+msgid "Blacklist"
+msgstr "Blacklist"
+
+#: reciclado_app/resultado_contactacion.py:59
+msgid "Expiradas"
+msgstr "Expired"
+
+#: reciclado_app/resultado_contactacion.py:60
+msgid "Abandono"
+msgstr "Abandon"
+
+#: reciclado_app/resultado_contactacion.py:61
+msgid "Congestion"
+msgstr "Congestion"
+
+#: reciclado_app/resultado_contactacion.py:62
+msgid "Problema de enrutamiento"
+msgstr "Routing problem"
+
+#: reciclado_app/resultado_contactacion.py:73
+msgid "Agente no califico"
+msgstr "Agent doesn't qualified"
+
+#: reciclado_app/templates/nuevo_reciclado.html:36
+msgid "Nombre"
+msgstr "Name"
+
+#: reciclado_app/templates/nuevo_reciclado.html:37
+msgid "Cantidad"
+msgstr "Ammount"
+
+#: reciclado_app/templates/nuevo_reciclado.html:38
+msgid "Seleccionar"
+msgstr "Select"
+
+#: reciclado_app/templates/nuevo_reciclado.html:61
+msgid "Como desea reciclar esta campana"
+msgstr "How do you want to recycle this campaign?"
+
+#: reciclado_app/templates/nuevo_reciclado.html:99
+msgid "Reciclar"
+msgstr "Recycle"
+
+#: reciclado_app/views.py:71
+msgid ""
+"<strong>Operación Errónea!</strong>                         Debe seleccionar "
+"al menos una opcion para reciclar "
+msgstr ""
+"<strong>Errr!</strong>                         You must select at least one "
+"option to recycle"
+
+#: reciclado_app/views.py:97
+msgid ""
+"<strong>Operación Errónea!</strong>                No se pudo reciclar la "
+"Campana."
+msgstr ""
+"<strong>Error!</strong>                         Campaign could not be "
+"recycled "
+
+#: reciclado_app/views.py:143
+msgid "Solo se pueden reciclar campañas finalizadas y/o pausadas."
+msgstr "Only Ended or Paused campaigns can be recycled."
+
+#: reciclado_app/views.py:147
+msgid "Esta campaña no se puede reciclar."
+msgstr "This campaign cannot be recycled."
